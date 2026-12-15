@@ -16,7 +16,7 @@ permissions:
   contents: read
 
 concurrency:
-  group: windows-re-lab-validation-\${{ github.workflow }}-\${{ github.ref }}
+  group: windows-re-lab-validation
   cancel-in-progress: true
 
 jobs:
@@ -34,11 +34,10 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          VERSION="1.17.3"
           cd "$RUNNER_TEMP"
-          curl --fail --silent --show-error --location "https://releases.hashicorp.com/terraform/\${VERSION}/terraform_\${VERSION}_linux_amd64.zip" -o terraform.zip
-          curl --fail --silent --show-error --location "https://releases.hashicorp.com/terraform/\${VERSION}/terraform_\${VERSION}_SHA256SUMS" -o terraform_SHA256SUMS
-          grep "terraform_\${VERSION}_linux_amd64.zip$" terraform_SHA256SUMS | sha256sum --check
+          curl --fail --silent --show-error --location "https://releases.hashicorp.com/terraform/1.17.3/terraform_1.17.3_linux_amd64.zip" -o terraform.zip
+          curl --fail --silent --show-error --location "https://releases.hashicorp.com/terraform/1.17.3/terraform_1.17.3_SHA256SUMS" -o terraform_SHA256SUMS
+          grep "terraform_1.17.3_linux_amd64.zip$" terraform_SHA256SUMS | sha256sum --check
           unzip -q terraform.zip -d "$RUNNER_TEMP/terraform-bin"
           echo "$RUNNER_TEMP/terraform-bin" >> "$GITHUB_PATH"
           "$RUNNER_TEMP/terraform-bin/terraform" version
@@ -47,11 +46,10 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          VERSION="1.16.3"
           cd "$RUNNER_TEMP"
-          curl --fail --silent --show-error --location "https://releases.hashicorp.com/packer/\${VERSION}/packer_\${VERSION}_linux_amd64.zip" -o packer.zip
-          curl --fail --silent --show-error --location "https://releases.hashicorp.com/packer/\${VERSION}/packer_\${VERSION}_SHA256SUMS" -o packer_SHA256SUMS
-          grep "packer_\${VERSION}_linux_amd64.zip$" packer_SHA256SUMS | sha256sum --check
+          curl --fail --silent --show-error --location "https://releases.hashicorp.com/packer/1.16.3/packer_1.16.3_linux_amd64.zip" -o packer.zip
+          curl --fail --silent --show-error --location "https://releases.hashicorp.com/packer/1.16.3/packer_1.16.3_SHA256SUMS" -o packer_SHA256SUMS
+          grep "packer_1.16.3_linux_amd64.zip$" packer_SHA256SUMS | sha256sum --check
           unzip -q packer.zip -d "$RUNNER_TEMP/packer-bin"
           echo "$RUNNER_TEMP/packer-bin" >> "$GITHUB_PATH"
           "$RUNNER_TEMP/packer-bin/packer" version
@@ -76,4 +74,4 @@ jobs:
 
       - name: Verify no generated Terraform state was added
         run: |
-          test -z "$(git status --short --untracked-files=all | grep -E 'tfstate|\\.tfplan' || true)"
+          test -z "$(git status --short --untracked-files=all | grep -E 'tfstate|tfplan' || true)"
