@@ -4,7 +4,7 @@
 
 ## Agent Toolkit for AWS
 
-Configuração aprovada: Windows, ChatGPT, perfil CLI peos-winre, nova experiência AWS, região do projeto us-east-2. Consulte [configuração e verificação](docs/AGENT_TOOLKIT.md). A autenticação local e a conexão OAuth do ChatGPT ainda não foram verificadas. A instalação não autoriza operações de escrita nem custos.
+Configuração aprovada: Windows, ChatGPT, perfil CLI peos-winre, nova experiência AWS, região do projeto us-east-2. Consulte [configuração e verificação](docs/AGENT_TOOLKIT.md). Execução exclusivamente em nuvem no runner padrão Windows do GitHub Actions; nenhuma instalação no computador do usuário. A conexão OAuth do ChatGPT e o acesso à conta AWS ainda não foram verificados. A instalação não autoriza operações de escrita nem custos.
 
 ## Arquitetura proposta (inativa)
 

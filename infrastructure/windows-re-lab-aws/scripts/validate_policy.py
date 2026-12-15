@@ -19,6 +19,16 @@ toolkit = p["agent_toolkit"]
 require(p["region"] == toolkit["project_region"] == "us-east-2", "Project region")
 require(toolkit["toolkit_region"] == "us-east-1" and toolkit["cli_profile"] == "peos-winre", "Toolkit configuration")
 require(toolkit["read_only_initial_use"] and not toolkit["paid_resources_authorized"], "Toolkit cost gate")
+require(toolkit["execution_environment"] == "GITHUB_HOSTED_WINDOWS_RUNNER" and not toolkit["local_installation_required"] and not toolkit["ci_authenticated"], "Cloud only, no CI AWS auth")
+cloud_workflow = (ROOT.parents[1] / ".github/workflows/windows-re-lab-aws-toolkit-cloud.yml").read_text()
+require("runs-on: windows-2022" in cloud_workflow and "contents: read" in cloud_workflow and "persist-credentials: false" in cloud_workflow, "Standard cloud runner")
+for forbidden in ("id-token: write", "configure-aws-credentials", "secrets.", "terraform apply", "packer build", "pull_request_target"):
+    require(forbidden not in cloud_workflow.lower(), "Forbidden cloud workflow token: " + forbidden)
+mcp = json.loads((ROOT / "config/aws-mcp.cloud.example.json").read_text())["mcpServers"]["aws-mcp"]
+require(mcp["env"]["AWS_MCP_PROXY_PROFILES"] == "peos-winre" and "AWS_REGION=us-east-2" in mcp["args"], "Inactive MCP profile/region")
+require("mcp-proxy-for-aws-cli@" + toolkit["proxy_version"] in mcp["args"], "Pinned proxy")
+lock = json.loads((ROOT / "config/toolkit-source-lock.json").read_text())
+require(lock["commit"] == toolkit["public_source_commit"] and lock["repository"] == "aws/agent-toolkit-for-aws", "Upstream custody")
 for path in ("terraform/variables.tf", "terraform/backend.tf.example", "packer/windows-server-2022.pkr.hcl"):
     config = (ROOT / path).read_text()
     require("us-east-2" in config and "sa-east-1" not in config, "Region mismatch: " + path)

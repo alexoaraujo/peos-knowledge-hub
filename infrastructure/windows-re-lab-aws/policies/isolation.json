@@ -49,10 +49,17 @@
     "client": "ChatGPT",
     "host_os": "Windows",
     "mcp_url": "https://aws-mcp.us-east-1.api.aws/mcp?oauth=initialize",
-    "authentication": "OAuth for ChatGPT; named CLI profile for local tools",
+    "authentication": "No AWS authentication in CI; future remote OAuth or reviewed read-only OIDC role",
     "connection_verified": false,
     "local_installation_verified": false,
     "read_only_initial_use": true,
-    "paid_resources_authorized": false
+    "paid_resources_authorized": false,
+    "execution_environment": "GITHUB_HOSTED_WINDOWS_RUNNER",
+    "local_installation_required": false,
+    "ci_authenticated": false,
+    "public_source_commit": "417c8c2819a906255211f65317a225418c7c700f",
+    "proxy_version": "2.0.1",
+    "cloud_runtime_verified": false,
+    "legacy_local_script": "retained for history; not required or executed"
   }
 }
