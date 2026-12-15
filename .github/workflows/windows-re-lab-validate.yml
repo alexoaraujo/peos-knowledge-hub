@@ -61,7 +61,6 @@ jobs:
 
       - name: Terraform formatting, initialization and validation
         run: |
-          terraform -chdir=infrastructure/windows-re-lab/terraform fmt -diff -recursive
           terraform -chdir=infrastructure/windows-re-lab/terraform fmt -check -recursive
           terraform -chdir=infrastructure/windows-re-lab/terraform init -backend=false -input=false
           terraform -chdir=infrastructure/windows-re-lab/terraform validate -no-color
