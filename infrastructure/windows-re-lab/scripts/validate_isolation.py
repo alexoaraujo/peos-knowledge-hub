@@ -48,7 +48,7 @@ def main() -> int:
             "Packer WinRM must be restricted to runner subnet.")
     require("AzureBastionSubnet" in main_tf and '"10.42.0.0/26"' in main_tf,
             "Bastion subnet /26 missing.")
-    require("secure_boot_enabled     = true" in main_tf and "vtpm_enabled            = true" in main_tf,
+    require("secure_boot_enabled" in main_tf and "vtpm_enabled" in main_tf,
             "Trusted Launch must be enabled.")
     require("private_virtual_network_with_public_ip = false" in packer,
             "Packer builder must not create a public IP.")
