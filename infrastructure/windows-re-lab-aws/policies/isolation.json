@@ -1,0 +1,44 @@
+{
+  "schema_version": "1.0",
+  "mode": "FREE_ONLY",
+  "execution": "PLAN_ONLY",
+  "cloud_deployment_enabled": false,
+  "provider": "aws",
+  "region": "sa-east-1",
+  "network": {
+    "vpc": "10.43.0.0/16",
+    "windows": "10.43.1.0/24",
+    "bastion": "10.43.2.0/24",
+    "endpoints": "10.43.3.0/24",
+    "build": "10.43.4.0/24",
+    "runner": "10.43.5.0/24",
+    "public_ips": 0,
+    "internet_gateway": false,
+    "nat_gateway": false,
+    "windows_egress_rules": 0
+  },
+  "cost": {
+    "eligibility": "UNVERIFIED",
+    "bastion_and_interface_endpoints_may_charge": true,
+    "ami_build_may_charge": true,
+    "automatic_deploy": false,
+    "account_upgrade": false
+  },
+  "access": {
+    "method": "private EC2 bastion via SSM remote-host port forwarding",
+    "rdp_source": "bastion SG only",
+    "bastion_ingress": 0,
+    "windows_iam_role": false
+  },
+  "data": {
+    "encrypted_ebs": true,
+    "persistent_root": true,
+    "snapshots": "NOT_CREATED",
+    "remote_state": "INACTIVE"
+  },
+  "validation": {
+    "aws_auth": false,
+    "terraform_mock_only": true,
+    "packer_syntax_only": true
+  }
+}

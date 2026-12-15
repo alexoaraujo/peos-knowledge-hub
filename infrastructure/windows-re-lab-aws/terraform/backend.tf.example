@@ -1,0 +1,10 @@
+# Inactive example: use only after separate cost and access approval.
+terraform {
+  backend "s3" {
+    bucket       = "replace-with-approved-private-bucket"
+    key          = "peos/windows-re-lab-aws/terraform.tfstate"
+    region       = "sa-east-1"
+    encrypt      = true
+    use_lockfile = true
+  }
+}

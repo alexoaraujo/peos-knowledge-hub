@@ -1,0 +1,79 @@
+name: Windows RE Lab AWS - validation only
+
+on:
+  pull_request:
+    paths:
+      - "infrastructure/windows-re-lab-aws/**"
+      - ".github/workflows/windows-re-lab-aws-validate.yml"
+  push:
+    branches: [main]
+    paths:
+      - "infrastructure/windows-re-lab-aws/**"
+      - ".github/workflows/windows-re-lab-aws-validate.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: windows-re-lab-aws-validation
+  cancel-in-progress: true
+
+jobs:
+  static-validation:
+    name: Terraform, Packer and isolation policy
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    env:
+      AWS_EC2_METADATA_DISABLED: 'true'
+    steps:
+      - name: Checkout without persisted credentials
+        uses: actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0
+        with:
+          persist-credentials: false
+
+      - name: Install Terraform with checksum verification
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd "$RUNNER_TEMP"
+          curl --fail --silent --show-error --location "https://releases.hashicorp.com/terraform/1.17.3/terraform_1.17.3_linux_amd64.zip" -o terraform_1.17.3_linux_amd64.zip
+          curl --fail --silent --show-error --location "https://releases.hashicorp.com/terraform/1.17.3/terraform_1.17.3_SHA256SUMS" -o terraform_SHA256SUMS
+          grep "terraform_1.17.3_linux_amd64.zip$" terraform_SHA256SUMS | sha256sum --check
+          unzip -q terraform_1.17.3_linux_amd64.zip -d "$RUNNER_TEMP/terraform-bin"
+          echo "$RUNNER_TEMP/terraform-bin" >> "$GITHUB_PATH"
+          "$RUNNER_TEMP/terraform-bin/terraform" version
+
+      - name: Install Packer with checksum verification
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd "$RUNNER_TEMP"
+          curl --fail --silent --show-error --location "https://releases.hashicorp.com/packer/1.16.3/packer_1.16.3_linux_amd64.zip" -o packer_1.16.3_linux_amd64.zip
+          curl --fail --silent --show-error --location "https://releases.hashicorp.com/packer/1.16.3/packer_1.16.3_SHA256SUMS" -o packer_SHA256SUMS
+          grep "packer_1.16.3_linux_amd64.zip$" packer_SHA256SUMS | sha256sum --check
+          unzip -q packer_1.16.3_linux_amd64.zip -d "$RUNNER_TEMP/packer-bin"
+          echo "$RUNNER_TEMP/packer-bin" >> "$GITHUB_PATH"
+          "$RUNNER_TEMP/packer-bin/packer" version
+
+      - name: Validate Python isolation policy and CIDRs
+        run: |
+          python3 infrastructure/windows-re-lab-aws/scripts/validate_policy.py
+
+      - name: Terraform formatting, initialization and validation
+        run: |
+          terraform -chdir=infrastructure/windows-re-lab-aws/terraform fmt -diff -recursive
+          terraform -chdir=infrastructure/windows-re-lab-aws/terraform init -backend=false -input=false
+          terraform -chdir=infrastructure/windows-re-lab-aws/terraform validate -no-color
+          terraform -chdir=infrastructure/windows-re-lab-aws/terraform test -no-color
+
+      - name: Packer formatting, plugin initialization and validation
+        working-directory: infrastructure/windows-re-lab-aws/packer
+        run: |
+          packer fmt -check -recursive .
+          packer init -upgrade=false .
+          packer validate -syntax-only windows-server-2022.pkr.hcl
+
+      - name: Verify no generated Terraform state was added
+        run: |
+          test -z "$(git status --short --untracked-files=all | grep -E 'tfstate|tfplan' || true)"

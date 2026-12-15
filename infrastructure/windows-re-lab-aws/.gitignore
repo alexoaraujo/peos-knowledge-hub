@@ -1,0 +1,11 @@
+.terraform/
+*.tfstate
+*.tfstate.*
+*.tfplan
+*.tfvars
+*.tfvars.json
+*.pkrvars.hcl
+*.pem
+*.key
+backend.tf
+packer-manifest.json
