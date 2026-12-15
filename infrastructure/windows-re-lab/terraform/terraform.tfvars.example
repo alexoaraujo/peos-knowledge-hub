@@ -1,0 +1,9 @@
+location              = "brazilsouth"
+bastion_sku           = "Basic"
+vm_size               = "Standard_D4s_v5"
+packer_vm_size        = "Standard_D2s_v5"
+allow_internet_egress = false
+provisioning_approved = false
+provisioning_approval_phrase = ""
+
+# Não inclua senha nem credenciais neste arquivo.

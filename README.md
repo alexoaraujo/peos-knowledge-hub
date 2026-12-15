@@ -51,6 +51,10 @@ O comando `hub.cli recommend` integra o roteamento determinístico de PMUs com o
 - [Plano PEOS original de criação](plans/PEOS-KNOWLEDGE-HUB-INITIAL.json)
 - [Política de contribuição](CONTRIBUTING.md)
 
+## Laboratório Windows de engenharia reversa
+
+A infraestrutura opcional **Windows Reverse Engineering Lab** está em `infrastructure/windows-re-lab/`: Azure Terraform, imagem Packer Windows Server 2022, isolamento de rede, políticas verificáveis e CI de validação. O provisionamento é desabilitado por padrão; os workflows não autenticam na Azure nem criam recursos. Consulte o [runbook do laboratório](infrastructure/windows-re-lab/README.md).
+
 ## Integração e publicação
 
 O repositório público [`alexoaraujo/peos-knowledge-hub`](https://github.com/alexoaraujo/peos-knowledge-hub) já possui integrações e CI verificadas no GitHub. A cadeia técnica #12 → #6 → #7 → #9 → #10 → #11 foi integrada por squash, com integridade Windows/Linux, testes Python/Node, Chromium E2E, benchmark e auditoria **automatizada** axe-core.

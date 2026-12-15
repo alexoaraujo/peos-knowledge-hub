@@ -1,0 +1,9 @@
+.terraform/
+*.tfstate
+*.tfstate.*
+*.tfplan
+crash.log
+crash.*.log
+packer-manifest.json
+*.pkrvars.hcl
+*.auto.pkrvars.hcl

@@ -1,0 +1,24 @@
+{
+  "schema_version": "1.0.0",
+  "policy_name": "windows-re-lab-isolation",
+  "enforcement": "repository-ci",
+  "azure_policy_assignment_created": false,
+  "network": {
+    "vnet": "10.42.0.0/16",
+    "bastion": "10.42.0.0/26",
+    "vm": "10.42.1.0/24",
+    "packer": "10.42.2.0/24",
+    "runner": "10.42.3.0/24"
+  },
+  "controls": [
+    {"id": "NET-001", "severity": "critical", "assertion": "vm_nic_has_no_public_ip"},
+    {"id": "NET-002", "severity": "critical", "assertion": "rdp_ingress_from_bastion_only"},
+    {"id": "NET-003", "severity": "high", "assertion": "deny_lateral_vnet_ingress"},
+    {"id": "NET-004", "severity": "critical", "assertion": "packer_winrm_from_runner_only"},
+    {"id": "NET-005", "severity": "high", "assertion": "internet_egress_denied_by_default"},
+    {"id": "COMPUTE-001", "severity": "high", "assertion": "trusted_launch_enabled"},
+    {"id": "DATA-001", "severity": "critical", "assertion": "persistent_disks_protected"},
+    {"id": "COST-001", "severity": "critical", "assertion": "provisioning_requires_explicit_approval"},
+    {"id": "CI-001", "severity": "critical", "assertion": "ci_is_validation_only"}
+  ]
+}

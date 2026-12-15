@@ -40,3 +40,8 @@ Biblioteca v2.1 --------> catalog/manifest.json + contracts/*.json
 - Segurança: no execution mode; segredos e PII não devem entrar na biblioteca.
 - Portabilidade: qualquer ambiente com Python 3.11+ e browser moderno.
 - Acessibilidade: portal com controles sem dependência de framework, foco em teclado e textos legíveis.
+
+
+## Extensão opcional — Windows Reverse Engineering Lab
+
+O laboratório Windows em `infrastructure/windows-re-lab/` é uma extensão operacional isolada do núcleo PEOS. A infraestrutura é declarada em Terraform, a imagem Windows Server 2022 é construída com Packer e a CI executa apenas validações sem autenticação Azure. O provisionamento exige uma trava Terraform explícita e autorização humana; não faz parte do motor `PLAN_ONLY` e não é disparado por workflows. A política Azure de NIC sem IP público é fornecida como definição revisável, sem assignment automático.
