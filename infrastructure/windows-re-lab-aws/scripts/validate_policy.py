@@ -18,7 +18,7 @@ require(re.search(r"(?m)^\s*deploy\s*=\s*false\s*$", t), "Deployment must stay d
 blocks = re.split(r'(?m)^resource "', t)[1:]
 require(len(blocks) == 17, "Resource inventory changed; review mock coverage")
 for block in blocks:
-    require("local.deploy ?" in block or "for_each = aws_subnet.private" in block, "Ungated resource")
+    require("local.deploy ?" in block or re.search(r"for_each\s*=\s*aws_subnet\.private", block), "Ungated resource")
 require(not re.search(r'resource "aws_(internet_gateway|nat_gateway|eip|route)"', t), "No internet routes or public IP")
 require(len(re.findall(r'associate_public_ip_address\s*=\s*false', t)) == 2, "Both instances private")
 require(not re.search(r'0\.0\.0\.0/0|::/0', t), "No wildcard network rule")

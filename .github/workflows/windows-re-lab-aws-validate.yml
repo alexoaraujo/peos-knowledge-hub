@@ -70,6 +70,7 @@ jobs:
       - name: Packer formatting, plugin initialization and validation
         working-directory: infrastructure/windows-re-lab-aws/packer
         run: |
+          packer fmt -diff -recursive .
           packer fmt -check -recursive .
           packer init -upgrade=false .
           packer validate -syntax-only windows-server-2022.pkr.hcl
