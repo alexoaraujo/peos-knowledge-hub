@@ -21,7 +21,7 @@ variable "provisioning_approved" {
 
 variable "provisioning_approval_phrase" {
   type    = string
-  default   = ""
+  default = ""
   validation {
     condition     = !var.provisioning_approved || var.provisioning_approval_phrase == "I_AUTHORIZE_BILLABLE_AZURE_RESOURCES"
     error_message = "Provisionamento bloqueado: a frase só pode ser fornecida após autorização explícita."
