@@ -64,6 +64,7 @@ jobs:
           terraform -chdir=infrastructure/windows-re-lab/terraform fmt -check -recursive
           terraform -chdir=infrastructure/windows-re-lab/terraform init -backend=false -input=false
           terraform -chdir=infrastructure/windows-re-lab/terraform validate -no-color
+          terraform -chdir=infrastructure/windows-re-lab/terraform test -no-color
 
       - name: Packer formatting, plugin initialization and validation
         working-directory: infrastructure/windows-re-lab/packer
