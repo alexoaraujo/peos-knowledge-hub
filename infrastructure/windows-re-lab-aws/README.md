@@ -2,9 +2,13 @@
 
 **FREE_ONLY / PLAN_ONLY.** Variante independente da Azure (PR #46), sem criação de recursos, credenciais AWS, autenticação ou deploy automatizado. A assinatura AWS e a elegibilidade do Free Tier ainda não foram verificadas. O laboratório Windows do GitHub Actions continua sendo a alternativa de execução conforme a franquia do repositório.
 
+## Agent Toolkit for AWS
+
+Configuração aprovada: Windows, ChatGPT, perfil CLI peos-winre, nova experiência AWS, região do projeto us-east-2. Consulte [configuração e verificação](docs/AGENT_TOOLKIT.md). A autenticação local e a conexão OAuth do ChatGPT ainda não foram verificadas. A instalação não autoriza operações de escrita nem custos.
+
 ## Arquitetura proposta (inativa)
 
-- Região inicial sa-east-1 (São Paulo), uma AZ configurável.
+- Região inicial us-east-2 (Ohio), uma AZ configurável.
 - EC2 Windows Server 2022 Full Base x86_64 (Desktop Experience), t3.large candidato, EBS gp3 criptografado 64 GiB, persistente, proteção contra terminação. Escolher AMI oficial regional, validar tamanho mínimo e licença antes de qualquer uso.
 - Bastion EC2 Amazon Linux 2023 t3.micro, privado, sem SSH público, com perfil SSM gerenciado. Operador usa Session Manager para encaminhar RDP ao IP privado Windows. Instância Windows sem IAM role e sem IP público.
 - VPC 10.43.0.0/16: Windows, bastion, endpoints SSM, build e runner em subnets distintas. Sem IGW, NAT, EIP ou rota default. O SG Windows recebe somente TCP 3389 do SG bastion. O bastion inicia somente RDP para Windows e HTTPS para os endpoints SSM. A subnet de build aceita WinRM TLS apenas da subnet reservada ao runner.

@@ -1,10 +1,18 @@
 variable "region" {
   type    = string
-  default = "sa-east-1"
+  default = "us-east-2"
+  validation {
+    condition     = var.region == "us-east-2"
+    error_message = "The new AWS experience project is restricted to us-east-2."
+  }
 }
 variable "availability_zone" {
   type    = string
-  default = "sa-east-1a"
+  default = "us-east-2a"
+  validation {
+    condition     = can(regex("^us-east-2[a-z]$", var.availability_zone))
+    error_message = "Availability zone must be in us-east-2."
+  }
 }
 variable "windows_ami" {
   description = "Explicit regional Amazon-owned Windows Server 2022 Full Base x86_64 AMI; verify owner, root size and availability before deployment."

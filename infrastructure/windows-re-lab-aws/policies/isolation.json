@@ -4,7 +4,7 @@
   "execution": "PLAN_ONLY",
   "cloud_deployment_enabled": false,
   "provider": "aws",
-  "region": "sa-east-1",
+  "region": "us-east-2",
   "network": {
     "vpc": "10.43.0.0/16",
     "windows": "10.43.1.0/24",
@@ -40,5 +40,19 @@
     "aws_auth": false,
     "terraform_mock_only": true,
     "packer_syntax_only": true
+  },
+  "agent_toolkit": {
+    "experience": "new",
+    "cli_profile": "peos-winre",
+    "project_region": "us-east-2",
+    "toolkit_region": "us-east-1",
+    "client": "ChatGPT",
+    "host_os": "Windows",
+    "mcp_url": "https://aws-mcp.us-east-1.api.aws/mcp?oauth=initialize",
+    "authentication": "OAuth for ChatGPT; named CLI profile for local tools",
+    "connection_verified": false,
+    "local_installation_verified": false,
+    "read_only_initial_use": true,
+    "paid_resources_authorized": false
   }
 }

@@ -9,7 +9,11 @@ packer {
 }
 variable "region" {
   type    = string
-  default = "sa-east-1"
+  default = "us-east-2"
+  validation {
+    condition     = var.region == "us-east-2"
+    error_message = "The project region is us-east-2."
+  }
 }
 variable "source_ami" {
   type    = string

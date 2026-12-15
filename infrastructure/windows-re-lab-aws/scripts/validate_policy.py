@@ -15,6 +15,13 @@ def require(condition, message):
 
 require(p["mode"] == "FREE_ONLY" and not p["cloud_deployment_enabled"], "Cost gate")
 require(re.search(r"(?m)^\s*deploy\s*=\s*false\s*$", t), "Deployment must stay disabled")
+toolkit = p["agent_toolkit"]
+require(p["region"] == toolkit["project_region"] == "us-east-2", "Project region")
+require(toolkit["toolkit_region"] == "us-east-1" and toolkit["cli_profile"] == "peos-winre", "Toolkit configuration")
+require(toolkit["read_only_initial_use"] and not toolkit["paid_resources_authorized"], "Toolkit cost gate")
+for path in ("terraform/variables.tf", "terraform/backend.tf.example", "packer/windows-server-2022.pkr.hcl"):
+    config = (ROOT / path).read_text()
+    require("us-east-2" in config and "sa-east-1" not in config, "Region mismatch: " + path)
 blocks = re.split(r'(?m)^resource "', t)[1:]
 require(len(blocks) == 17, "Resource inventory changed; review mock coverage")
 for block in blocks:
