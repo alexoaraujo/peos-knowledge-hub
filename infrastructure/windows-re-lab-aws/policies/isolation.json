@@ -60,6 +60,25 @@
     "public_source_commit": "417c8c2819a906255211f65317a225418c7c700f",
     "proxy_version": "2.0.1",
     "cloud_runtime_verified": false,
-    "legacy_local_script": "retained for history; not required or executed"
+    "legacy_local_script": "retained for history; not required or executed",
+    "cloud_preflight": {
+      "status": "PASS",
+      "commit": "00c53af9019b2ab9ff57f2dcd33b210ecb956b97",
+      "workflow_run": 49552693689,
+      "job_id": 152570907262,
+      "aws_cli_version": "2.43.3",
+      "source_hashes_verified": 3,
+      "proxy_help_verified": true,
+      "authenticated_api_verified": false
+    }
+  },
+  "provider_scope": {
+    "allowed_infrastructure_providers": [
+      "aws"
+    ],
+    "execution_environment": "github-hosted-actions",
+    "local_execution_required": false,
+    "excluded_provider_pr": 46,
+    "excluded_provider_pr_state": "CLOSED_UNMERGED"
   }
 }

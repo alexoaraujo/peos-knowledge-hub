@@ -15,6 +15,10 @@ def require(condition, message):
 
 require(p["mode"] == "FREE_ONLY" and not p["cloud_deployment_enabled"], "Cost gate")
 require(re.search(r"(?m)^\s*deploy\s*=\s*false\s*$", t), "Deployment must stay disabled")
+require(p["provider"] == "aws" and p["provider_scope"]["allowed_infrastructure_providers"] == ["aws"], "AWS-only lab")
+require(p["provider_scope"]["execution_environment"] == "github-hosted-actions" and not p["provider_scope"]["local_execution_required"], "Cloud-only lab")
+require(not (ROOT.parent / "windows-re-lab").exists(), "Retired alternate provider lab must not enter active tree")
+require(not (ROOT.parents[1] / ".github/workflows/windows-re-lab-validate.yml").exists(), "Retired alternate provider workflow must not enter active tree")
 toolkit = p["agent_toolkit"]
 require(p["region"] == toolkit["project_region"] == "us-east-2", "Project region")
 require(toolkit["toolkit_region"] == "us-east-1" and toolkit["cli_profile"] == "peos-winre", "Toolkit configuration")

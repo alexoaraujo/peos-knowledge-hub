@@ -1,6 +1,6 @@
 # Agent Toolkit for AWS — execução em nuvem FREE_ONLY
 
-Decisão vigente: nenhuma instalação no computador do usuário. Ambiente GitHub Actions padrão Windows, ChatGPT Work em nuvem quando disponível, projeto AWS na nova experiência, região us-east-2, perfil CLI peos-winre. Serviço do Toolkit us-east-1.
+Decisão vigente: AWS como único provedor de infraestrutura; nenhuma instalação no computador do usuário. Ambiente GitHub Actions padrão Windows, ChatGPT Work em nuvem quando disponível, projeto AWS na nova experiência, região us-east-2, perfil CLI peos-winre. Serviço do Toolkit us-east-1.
 
 ## Separação dos ambientes
 
@@ -15,6 +15,10 @@ O repositório PEOS é público; o workflow utiliza apenas código e documentaç
 O workflow .github/workflows/windows-re-lab-aws-toolkit-cloud.yml verifica CLI v2 e uv, instala a CLI oficial assinada quando o comando Toolkit está ausente, prepara perfil temporário sem credenciais e valida a interface do comando list-available-skills por --generate-cli-skeleton input (sem chamada API). Baixa as três referências públicas da revisão fixada do repositório AWS e confere seus hashes Git. Testa o executável do proxy MCP na versão 2.0.1 por --help, sem abrir sessão MCP. O perfil e os arquivos ficam na pasta temporária do runner. Não há upload de artefatos nem cache de credenciais.
 
 A configuração de exemplo MCP está em config/aws-mcp.cloud.example.json, inativa. O teste não executa o wizard interativo aws configure agent-toolkit e não comprova instalação de Skills em um cliente ChatGPT, login, STS, catálogo autenticado ou acesso à conta. O script histórico Test-PeosAws.ps1 permanece no Git apenas para rastreabilidade e não deve ser usado no computador do usuário.
+
+## Resultado comprovado
+
+O preflight do commit 00c53af passou no [run 49552693689](https://github.com/alexoaraujo/peos-knowledge-hub/actions/runs/49552693689): CLI 2.43.3, proxy 2.0.1 por --help e três hashes Git de fontes AWS. Consulte [checkpoint](CLOUD_CHECKPOINT.md). Nenhuma chamada autenticada foi realizada.
 
 ## ChatGPT Work em nuvem
 
