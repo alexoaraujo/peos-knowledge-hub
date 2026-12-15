@@ -276,8 +276,8 @@ resource "azurerm_windows_virtual_machine" "lab" {
   resource_group_name = azurerm_resource_group.lab[0].name
   size                = var.vm_size
 
-  admin_username = var.admin_username
-  admin_password = var.admin_password
+  admin_username        = var.admin_username
+  admin_password        = var.admin_password
   network_interface_ids = [azurerm_network_interface.vm[0].id]
 
   source_image_id = var.custom_image_id != "" ? var.custom_image_id : null
@@ -303,11 +303,11 @@ resource "azurerm_windows_virtual_machine" "lab" {
     type = "SystemAssigned"
   }
 
-  enable_automatic_updates = true
-  provision_vm_agent      = true
-  secure_boot_enabled     = true
-  vtpm_enabled            = true
-  tags                    = local.tags
+  automatic_updates_enabled = true
+  provision_vm_agent        = true
+  secure_boot_enabled       = true
+  vtpm_enabled              = true
+  tags                      = local.tags
 
   lifecycle { prevent_destroy = true }
 }
