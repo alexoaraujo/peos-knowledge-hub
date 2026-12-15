@@ -1,6 +1,5 @@
 output "provisioning_enabled" {
-  value     = local.deploy
-  sensitive = true
+  value = local.deploy
 }
 
 output "resource_group_name" {
