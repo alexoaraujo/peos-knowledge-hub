@@ -1,0 +1,84 @@
+{
+  "schema_version": "1.0",
+  "mode": "FREE_ONLY",
+  "execution": "PLAN_ONLY",
+  "cloud_deployment_enabled": false,
+  "provider": "aws",
+  "region": "us-east-2",
+  "network": {
+    "vpc": "10.43.0.0/16",
+    "windows": "10.43.1.0/24",
+    "bastion": "10.43.2.0/24",
+    "endpoints": "10.43.3.0/24",
+    "build": "10.43.4.0/24",
+    "runner": "10.43.5.0/24",
+    "public_ips": 0,
+    "internet_gateway": false,
+    "nat_gateway": false,
+    "windows_egress_rules": 0
+  },
+  "cost": {
+    "eligibility": "UNVERIFIED",
+    "bastion_and_interface_endpoints_may_charge": true,
+    "ami_build_may_charge": true,
+    "automatic_deploy": false,
+    "account_upgrade": false
+  },
+  "access": {
+    "method": "private EC2 bastion via SSM remote-host port forwarding",
+    "rdp_source": "bastion SG only",
+    "bastion_ingress": 0,
+    "windows_iam_role": false
+  },
+  "data": {
+    "encrypted_ebs": true,
+    "persistent_root": true,
+    "snapshots": "NOT_CREATED",
+    "remote_state": "INACTIVE"
+  },
+  "validation": {
+    "aws_auth": false,
+    "terraform_mock_only": true,
+    "packer_syntax_only": true
+  },
+  "agent_toolkit": {
+    "experience": "new",
+    "cli_profile": "peos-winre",
+    "project_region": "us-east-2",
+    "toolkit_region": "us-east-1",
+    "client": "ChatGPT",
+    "host_os": "Windows",
+    "mcp_url": "https://aws-mcp.us-east-1.api.aws/mcp?oauth=initialize",
+    "authentication": "No AWS authentication in CI; future remote OAuth or reviewed read-only OIDC role",
+    "connection_verified": false,
+    "local_installation_verified": false,
+    "read_only_initial_use": true,
+    "paid_resources_authorized": false,
+    "execution_environment": "GITHUB_HOSTED_WINDOWS_RUNNER",
+    "local_installation_required": false,
+    "ci_authenticated": false,
+    "public_source_commit": "417c8c2819a906255211f65317a225418c7c700f",
+    "proxy_version": "2.0.1",
+    "cloud_runtime_verified": false,
+    "legacy_local_script": "retained for history; not required or executed",
+    "cloud_preflight": {
+      "status": "PASS",
+      "commit": "00c53af9019b2ab9ff57f2dcd33b210ecb956b97",
+      "workflow_run": 49552693689,
+      "job_id": 152570907262,
+      "aws_cli_version": "2.43.3",
+      "source_hashes_verified": 3,
+      "proxy_help_verified": true,
+      "authenticated_api_verified": false
+    }
+  },
+  "provider_scope": {
+    "allowed_infrastructure_providers": [
+      "aws"
+    ],
+    "execution_environment": "github-hosted-actions",
+    "local_execution_required": false,
+    "excluded_provider_pr": 46,
+    "excluded_provider_pr_state": "CLOSED_UNMERGED"
+  }
+}

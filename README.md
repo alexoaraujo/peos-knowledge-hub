@@ -51,6 +51,10 @@ O comando `hub.cli recommend` integra o roteamento determinístico de PMUs com o
 - [Plano PEOS original de criação](plans/PEOS-KNOWLEDGE-HUB-INITIAL.json)
 - [Política de contribuição](CONTRIBUTING.md)
 
+## Laboratório Windows em nuvem
+
+A extensão [Windows Reverse Engineering Lab — AWS](infrastructure/windows-re-lab-aws/README.md) utiliza GitHub Actions Windows e infraestrutura AWS declarativa no modo CLOUD_ONLY / FREE_ONLY / PLAN_ONLY. Nenhum provisionamento ou acesso AWS autenticado é autorizado por esta extensão; o núcleo PEOS permanece inalterado.
+
 ## Integração e publicação
 
 O repositório público [`alexoaraujo/peos-knowledge-hub`](https://github.com/alexoaraujo/peos-knowledge-hub) já possui integrações e CI verificadas no GitHub. A cadeia técnica #12 → #6 → #7 → #9 → #10 → #11 foi integrada por squash, com integridade Windows/Linux, testes Python/Node, Chromium E2E, benchmark e auditoria **automatizada** axe-core.

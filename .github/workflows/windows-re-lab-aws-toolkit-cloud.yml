@@ -1,0 +1,34 @@
+name: AWS Agent Toolkit cloud preflight (FREE_ONLY)
+on:
+  pull_request:
+    paths:
+      - 'infrastructure/windows-re-lab-aws/**'
+      - '.github/workflows/windows-re-lab-aws-toolkit-cloud.yml'
+  push:
+    branches: [main]
+    paths:
+      - 'infrastructure/windows-re-lab-aws/**'
+      - '.github/workflows/windows-re-lab-aws-toolkit-cloud.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: aws-toolkit-cloud-preflight
+  cancel-in-progress: true
+
+jobs:
+  windows-preflight:
+    runs-on: windows-2022
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0
+        with:
+          persist-credentials: false
+      - name: Verify cloud policy
+        shell: pwsh
+        run: python infrastructure/windows-re-lab-aws/scripts/validate_policy.py
+      - name: Prepare AWS CLI and Toolkit without credentials
+        shell: pwsh
+        run: ./infrastructure/windows-re-lab-aws/scripts/Test-CloudToolkit.ps1

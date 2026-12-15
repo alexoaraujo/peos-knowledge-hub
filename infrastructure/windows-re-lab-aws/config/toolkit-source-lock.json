@@ -1,0 +1,9 @@
+{
+  "repository": "aws/agent-toolkit-for-aws",
+  "commit": "417c8c2819a906255211f65317a225418c7c700f",
+  "files": {
+    "setup-instructions/setup.md": "17ccc42a4334b3a08cc79ed8ce8c71d3c2636972",
+    "rules/aws-starter-rules.md": "cd8643e1880a517673944a1757979857e81be871",
+    "skills/core-skills/signing-in-to-aws/SKILL.md": "244ae6819cb914222588bb29dccdf8f8cbbf91cf"
+  }
+}
