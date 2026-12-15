@@ -32,6 +32,15 @@ jobs:
         with:
           persist-credentials: false
 
+      - name: Parse Windows AWS script without executing it
+        shell: pwsh
+        run: |
+          $tokens = $null
+          $errors = $null
+          $file = (Resolve-Path 'infrastructure/windows-re-lab-aws/scripts/Test-PeosAws.ps1').Path
+          $null = [System.Management.Automation.Language.Parser]::ParseFile($file, [ref]$tokens, [ref]$errors)
+          if ($errors.Count) { throw ($errors -join [Environment]::NewLine) }
+
       - name: Install Terraform with checksum verification
         shell: bash
         run: |
