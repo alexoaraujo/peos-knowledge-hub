@@ -20,8 +20,7 @@ variable "provisioning_approved" {
 }
 
 variable "provisioning_approval_phrase" {
-  type      = string
-  sensitive = true
+  type    = string
   default   = ""
   validation {
     condition     = !var.provisioning_approved || var.provisioning_approval_phrase == "I_AUTHORIZE_BILLABLE_AZURE_RESOURCES"
