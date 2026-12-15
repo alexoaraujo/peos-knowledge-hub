@@ -1,6 +1,6 @@
 # P0 — preparação operacional sem provisionamento
 
-Estado: PLAN_ONLY. Nenhuma autenticação Azure, criação de recurso, registro de runner ou execução de build nesta etapa. O merge de código não equivale a autorização financeira.
+Estado vigente: FREE_ONLY. Este documento descreve opções históricas de infraestrutura paga, inativas. O perfil FREE_ONLY prevalece; não criar backend, runner, galeria ou recursos desta topologia. Consulte FREE_ONLY.md. Estado de execução: PLAN_ONLY. Nenhuma autenticação Azure, criação de recurso, registro de runner ou execução de build nesta etapa. O merge de código não equivale a autorização financeira.
 
 ## 1. Estado Terraform
 

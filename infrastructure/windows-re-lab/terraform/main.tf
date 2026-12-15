@@ -1,5 +1,6 @@
 locals {
-  deploy = var.provisioning_approved && var.provisioning_approval_phrase == "I_AUTHORIZE_BILLABLE_AZURE_RESOURCES"
+  # FREE_ONLY: no Azure resources may be created by this legacy paid topology.
+  deploy = false
   tags = {
     Project     = "PEOS-Knowledge-Hub"
     Workload    = "Windows-Reverse-Engineering-Lab"

@@ -61,6 +61,18 @@ def main() -> int:
             "Packer must publish directly to Compute Gallery.")
     require(not (terraform / "backend.tf").exists(),
             "CI must not activate the remote backend.")
+    free = json.loads((ROOT / "policies" / "free-only.json").read_text(encoding="utf-8"))
+    require(free["mode"] == "FREE_ONLY" and free["azure_deployment_enabled"] is False,
+            "FREE_ONLY must remain non-deployable pending account evidence.")
+    require(bool(re.search(r"(?m)^\s*deploy\s*=\s*false\s*$", main_tf)),
+            "Legacy paid topology must be unconditionally blocked.")
+    candidate = free["azure_candidate"]
+    require(candidate["bastion_sku"] == "Developer" and candidate["public_ip_count"] == 0,
+            "FREE_ONLY requires Bastion Developer without public IP.")
+    require(candidate["os_disk"]["max_gib"] == 64 and candidate["additional_data_disks"] == 0,
+            "FREE_ONLY disk candidate must stay within the stated P6 limit.")
+    require(all(candidate[key] is False for key in ("compute_gallery", "packer_build", "private_runner", "remote_backend_creation", "paid_marketplace")) and candidate["snapshots"] == 0,
+            "Optional billable infrastructure is prohibited.")
     require(policy["azure_policy_assignment_created"] is False,
             "Azure Policy must not be assigned automatically.")
     require(azure_policy["properties"]["policyRule"]["then"]["effect"] == "[parameters('effect')]",
@@ -83,7 +95,7 @@ def main() -> int:
     require("permissions:" in workflow and "contents: read" in workflow,
             "Workflow must use read-only repository permissions.")
 
-    print("PASS COST-001: provisioning is opt-in and approval-gated")
+    print("PASS COST-001: FREE_ONLY blocks all legacy paid provisioning")
     print("PASS NET-001/002/003: no VM public IP; Bastion-only RDP; lateral ingress denied")
     print("PASS NET-004/005: Packer WinRM runner-only; Internet egress denied by default")
     print("PASS COMPUTE-001/DATA-001: Trusted Launch and persistent resources protected")

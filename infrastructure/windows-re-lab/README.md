@@ -2,7 +2,11 @@
 
 Infraestrutura declarativa para um laboratório Windows persistente e isolado.
 
-## Decisões
+## Modo vigente — FREE_ONLY
+
+O laboratório usa GitHub Actions padrão como ambiente principal, sujeito à franquia do repositório. A Azure é candidata apenas para uma VM interativa elegível. O Terraform legado abaixo está integralmente bloqueado (local.deploy=false), mesmo com a frase de autorização anterior. Nenhum build Packer ou provisionamento Azure é permitido. Consulte [FREE_ONLY](docs/FREE_ONLY.md) e [perfil de elegibilidade](policies/free-only.json). As seções seguintes descrevem a topologia histórica paga, mantida somente para validação e não autorizada.
+
+## Decisões históricas (inativas)
 
 - Azure; Windows Server 2022 Datacenter Azure Edition.
 - VM persistente com OS disk e disco separado para evidências.
@@ -12,7 +16,7 @@ Infraestrutura declarativa para um laboratório Windows persistente e isolado.
 
 ## Segurança e custo — bloqueio ativo
 
-Nenhum recurso Azure é criado por este PR ou pelos workflows. O Terraform mantém os recursos com count zero até que ambos sejam definidos: provisioning_approved=true e provisioning_approval_phrase=I_AUTHORIZE_BILLABLE_AZURE_RESOURCES. A frase é uma trava adicional, não autenticação.
+Nenhum recurso Azure é criado por este PR ou pelos workflows. O Terraform mantém todos os recursos com count zero independentemente das variáveis de aprovação; a frase histórica não libera mais o provisionamento.
 
 O workflow não faz login na Azure, não recebe OIDC, não executa terraform plan/apply nem packer build. Executa somente testes locais, formatação, init de providers/plugins e validação.
 

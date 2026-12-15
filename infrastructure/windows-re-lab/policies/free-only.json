@@ -1,0 +1,55 @@
+{
+  "mode": "FREE_ONLY",
+  "status": "ACCOUNT_ELIGIBILITY_UNVERIFIED",
+  "azure_deployment_enabled": false,
+  "paid_legacy_topology_enabled": false,
+  "primary_execution": "github_actions_standard_windows_runner_subject_to_repository_entitlement",
+  "azure_candidate": {
+    "region": "brazilsouth",
+    "os": "Windows Server 2022 Desktop Experience x64",
+    "vm_count": 1,
+    "vm_size_candidates": [
+      "Standard_B2ats_v2",
+      "Standard_B1s",
+      "Standard_B2ts_v2"
+    ],
+    "require_actual_subscription_meter": true,
+    "os_disk": {
+      "sku": "Premium_LRS",
+      "max_gib": 64,
+      "count": 1
+    },
+    "bastion_sku": "Developer",
+    "public_ip_count": 0,
+    "additional_data_disks": 0,
+    "snapshots": 0,
+    "compute_gallery": false,
+    "packer_build": false,
+    "private_runner": false,
+    "remote_backend_creation": false,
+    "paid_marketplace": false,
+    "network_egress_default": "deny",
+    "vm_image_size_and_trusted_launch_verified": false
+  },
+  "required_account_checks": [
+    "subscription_active",
+    "spending_limit_active",
+    "not_upgraded_to_pay_as_you_go",
+    "free_windows_vm_meter_and_remaining_hours",
+    "free_p6_disk_meter_and_remaining_quota",
+    "free_offer_expiry_date",
+    "region_sku_and_image_compatibility",
+    "bastion_developer_availability",
+    "all_additional_meter_costs_excluded"
+  ],
+  "on_missing_evidence": "BLOCK",
+  "on_paid_resource": "BLOCK",
+  "on_free_offer_expiry": "STOP_AZURE_USE_NO_AUTO_UPGRADE",
+  "sources": [
+    "https://azure.microsoft.com/pt-br/pricing/free-services/",
+    "https://azure.microsoft.com/en-us/pricing/details/virtual-machines/windows/",
+    "https://learn.microsoft.com/azure/bastion/bastion-sku-comparison",
+    "https://learn.microsoft.com/en-us/azure/billing/billing-spending-limit",
+    "https://learn.microsoft.com/en-us/azure/cost-management-billing/manage/check-free-service-usage"
+  ]
+}
