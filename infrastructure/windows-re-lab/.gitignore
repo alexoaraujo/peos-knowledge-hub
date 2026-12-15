@@ -7,3 +7,9 @@ crash.*.log
 packer-manifest.json
 *.pkrvars.hcl
 *.auto.pkrvars.hcl
+terraform/backend.tf
+terraform/backend.hcl
+*.tfvars
+*.tfvars.json
+*.auto.tfvars
+*.auto.tfvars.json

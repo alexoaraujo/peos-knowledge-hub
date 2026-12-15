@@ -25,12 +25,40 @@ variable "packer_subnet_name" {
   default = "snet-packer"
 }
 
+variable "gallery_subscription_id" {
+  type    = string
+  default = "00000000-0000-0000-0000-000000000000"
+}
+
+variable "gallery_image_version" {
+  type    = string
+  default = "1.0.0"
+}
+
+variable "gallery_region" {
+  type    = string
+  default = "brazilsouth"
+}
+
 source "azure-arm" "windows_server_2022" {
-  use_azure_cli_auth                 = true
-  build_resource_group_name          = var.packer_build_resource_group_name
-  managed_image_resource_group_name  = var.resource_group_name
-  managed_image_name                 = "winre-lab-windows-server-2022"
-  managed_image_storage_account_type = "Standard_LRS"
+  use_azure_cli_auth         = true
+  build_resource_group_name = var.packer_build_resource_group_name
+
+  shared_image_gallery_destination {
+    subscription         = var.gallery_subscription_id
+    resource_group       = var.resource_group_name
+    gallery_name         = "gal_winre_lab"
+    image_name           = "winre-windows-server-2022"
+    image_version        = var.gallery_image_version
+    storage_account_type = "Standard_LRS"
+
+    target_region {
+      name     = var.gallery_region
+      replicas = 1
+    }
+  }
+
+  shared_gallery_image_version_exclude_from_latest = true
 
   os_type         = "Windows"
   image_publisher = "MicrosoftWindowsServer"

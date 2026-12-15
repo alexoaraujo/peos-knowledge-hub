@@ -5,6 +5,7 @@ from __future__ import annotations
 
 import ipaddress
 import json
+import re
 import sys
 from pathlib import Path
 
@@ -48,10 +49,18 @@ def main() -> int:
             "Packer WinRM must be restricted to runner subnet.")
     require("AzureBastionSubnet" in main_tf and '"10.42.0.0/26"' in main_tf,
             "Bastion subnet /26 missing.")
-    require("secure_boot_enabled" in main_tf and "vtpm_enabled" in main_tf,
+    require(bool(re.search(r"(?m)^\s*secure_boot_enabled\s*=\s*true\s*$", main_tf)) and
+            bool(re.search(r"(?m)^\s*vtpm_enabled\s*=\s*true\s*$", main_tf)),
             "Trusted Launch must be enabled.")
     require("private_virtual_network_with_public_ip = false" in packer,
             "Packer builder must not create a public IP.")
+    gallery = (terraform / "gallery.tf").read_text(encoding="utf-8")
+    require(bool(re.search(r"(?m)^\s*trusted_launch_supported\s*=\s*true\s*$", gallery)),
+            "Gallery must support Trusted Launch.")
+    require("shared_image_gallery_destination" in packer and "managed_image_name" not in packer,
+            "Packer must publish directly to Compute Gallery.")
+    require(not (terraform / "backend.tf").exists(),
+            "CI must not activate the remote backend.")
     require(policy["azure_policy_assignment_created"] is False,
             "Azure Policy must not be assigned automatically.")
     require(azure_policy["properties"]["policyRule"]["then"]["effect"] == "[parameters('effect')]",

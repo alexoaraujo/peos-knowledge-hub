@@ -45,8 +45,8 @@ A partir de infrastructure/windows-re-lab:
 2. python3 -m unittest discover -s tests -v
 3. terraform -chdir=terraform fmt -check -recursive
 4. terraform -chdir=terraform init -backend=false -input=false
-5. terraform -chdir=terraform validate
-6. cd packer; packer init -upgrade=false .; packer fmt -check -recursive .; packer validate -no-color windows-server-2022.pkr.hcl
+5. terraform -chdir=terraform validate; terraform -chdir=terraform test
+6. cd packer; packer init -upgrade=false .; packer fmt -check -recursive .; packer validate windows-server-2022.pkr.hcl
 
 Esses comandos não autenticam na Azure nem criam recursos.
 
@@ -62,7 +62,11 @@ A senha administrativa pode permanecer recuperável no state Terraform; sensitiv
 
 ## Packer
 
-O build requer a VNet/subnet Packer provisionada e um runner self-hosted na VNet, na subnet snet-runner. O builder usa Azure CLI auth, um Resource Group temporário dedicado e private_virtual_network_with_public_ip=false. O build pode gerar custos de VM temporária, Key Vault temporário, discos e imagem. Não executar sem autorização.
+O build requer a VNet/subnet Packer provisionada e um runner self-hosted na VNet, na subnet snet-runner. O builder usa Azure CLI auth, um Resource Group temporário dedicado e private_virtual_network_with_public_ip=false. Publica exclusivamente na Azure Compute Gallery (Gen2, TrustedLaunchSupported), sem Managed Image intermediária. O build pode gerar custos de VM temporária, Key Vault temporário, discos e imagem. Não executar sem autorização.
+
+## Preparação operacional
+
+Consulte [o runbook de pré-provisionamento](docs/PRE_PROVISIONING.md). Backend remoto, identidade, runner e publicação de imagem dependem de autorização separada; os exemplos não são ativados por CI.
 
 ## Persistência e limitações
 

@@ -1,0 +1,5 @@
+# Nomes fictícios; substituir por recursos existentes previamente aprovados.
+resource_group_name  = "rg-winre-state"
+storage_account_name = "replacewithapprovedname"
+container_name       = "tfstate"
+key                  = "windows-re-lab/terraform.tfstate"

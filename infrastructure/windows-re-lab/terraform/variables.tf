@@ -44,7 +44,7 @@ variable "admin_password" {
   nullable    = true
   default     = null
   validation {
-    condition     = !var.provisioning_approved || (var.admin_password != null && length(var.admin_password) >= 20)
+    condition     = !var.provisioning_approved || try(length(var.admin_password) >= 20, false)
     error_message = "Com provisionamento aprovado, admin_password deve ter pelo menos 20 caracteres."
   }
 }
@@ -85,6 +85,10 @@ variable "evidence_disk_size_gb" {
 
 variable "custom_image_id" {
   type        = string
-  description = "Managed Image ID opcional gerado pelo Packer; vazio usa Marketplace."
+  description = "ID de versão da Azure Compute Gallery compatível com Trusted Launch; vazio usa Marketplace."
   default     = ""
+  validation {
+    condition     = var.custom_image_id == "" || can(regex("(?i)^/subscriptions/[^/]+/resourceGroups/[^/]+/providers/Microsoft[.]Compute/galleries/[^/]+/images/[^/]+/versions/[0-9]+[.][0-9]+[.][0-9]+$", var.custom_image_id))
+    error_message = "Use o ID completo de uma versão numérica da Azure Compute Gallery, não uma Managed Image ou latest."
+  }
 }

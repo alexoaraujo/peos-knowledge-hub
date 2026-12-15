@@ -1,0 +1,8 @@
+# Copiar para backend.tf somente em ambiente operacional aprovado.
+# CI usa backend local descartável e nunca autentica na Azure.
+terraform {
+  backend "azurerm" {
+    use_azuread_auth = true
+    use_cli          = true
+  }
+}
