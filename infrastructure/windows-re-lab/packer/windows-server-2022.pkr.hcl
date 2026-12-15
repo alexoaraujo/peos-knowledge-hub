@@ -41,7 +41,7 @@ variable "gallery_region" {
 }
 
 source "azure-arm" "windows_server_2022" {
-  use_azure_cli_auth         = true
+  use_azure_cli_auth        = true
   build_resource_group_name = var.packer_build_resource_group_name
 
   shared_image_gallery_destination {
