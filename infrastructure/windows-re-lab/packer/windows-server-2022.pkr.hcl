@@ -26,7 +26,7 @@ variable "packer_subnet_name" {
 }
 
 source "azure-arm" "windows_server_2022" {
-  use_azure_cli_auth = true
+  use_azure_cli_auth                 = true
   build_resource_group_name          = var.packer_build_resource_group_name
   managed_image_resource_group_name  = var.resource_group_name
   managed_image_name                 = "winre-lab-windows-server-2022"
@@ -61,7 +61,7 @@ build {
   sources = ["source.azure-arm.windows_server_2022"]
 
   provisioner "powershell" {
-    script = "../scripts/prepare-image.ps1"
+    script           = "../scripts/prepare-image.ps1"
     environment_vars = ["BASTION_SUBNET_CIDR=10.42.0.0/26"]
   }
 
